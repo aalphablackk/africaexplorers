@@ -1,83 +1,95 @@
 # Open Questions and Decision Log
 
-This document separates confirmed client statements from unresolved decisions. Update it when the client responds. Do not silently convert assumptions into requirements.
+This document separates client-confirmed statements from unresolved decisions. Update it whenever the client provides a new instruction. Do not silently turn assumptions into requirements.
 
-## A. Priority questions for client confirmation
+## A. Priority decisions still required
 
-### Membership and pricing
-- [ ] Confirm ₦6,000 Basic, ₦13,000 direct Platinum and ₦10,000 additional upgrade fee (₦16,000 total after Basic).
-- [ ] Confirm whether fees are annual, one-time or subject to another renewal cycle.
+### Membership
+- [ ] Confirm whether fees are annual, one-time or another renewal cycle.
 - [ ] Define renewal, grace period, expiry, suspension and reactivation.
-- [ ] Define application approval and payment verification.
-- [ ] Confirm whether Basic members have a savings account and personalised page, given the latest description of Basic benefits.
+- [ ] Define application approval, identity checks and payment verification.
+- [ ] Confirm exact Platform profile/dashboard features and whether savings tools are identical across tiers.
+- [ ] Confirm whether all organised tours are Platinum-only.
 
-### Platinum benefits
-- [ ] Jolly Money amount, funding source, eligibility, start date and payout method for 11 months.
-- [ ] Card issuer and whether the card is a payment card, discount card or combined product.
-- [ ] Discount network provider and verifiable merchant coverage.
-- [ ] Catalogue delivery schedule, address handling and fulfilment responsibility.
-- [ ] WhatsApp group moderation, privacy and consent.
-- [ ] Reward thresholds, choice, stock, delivery and funding for souvenirs/arts.
-- [ ] Benefit treatment on expiry, suspension, cancellation or mid-cycle upgrade.
+### Jolly Money
+- [ ] Clarify whether every eligible Platinum member receives a monthly amount between ₦100 and ₦100,000, with a separate ultimate-prize draw, or whether the draw selects the monthly award recipient.
+- [ ] Define eligibility, draw method, winner verification, funding source, payout method, timing, public record and dispute process.
+- [ ] Define treatment of missed months, membership expiry and members who upgrade during the 11-month period.
+- [ ] Confirm whether Jolly Money is cash, account credit or travel-restricted credit, and any tax/terms responsibilities.
+
+### Cards and discount network
+- [ ] Choose Zenith Bank or another card company as issuer/provider.
+- [ ] Confirm whether card is a payment/debit card, discount card, membership ID card or combination.
+- [ ] Confirm whether Platform and Platinum cards differ.
+- [ ] Obtain provider pricing, API documentation, sandbox, fulfilment/replacement process and support terms.
+- [ ] Verify the discount network and the claim of 10,000+ outlets/providers.
 
 ### Savings and financial operation
-- [ ] Legal entity/provider holding the funds.
-- [ ] Whether the unique account number is a provider-issued virtual account or internal identifier.
-- [ ] Whether contributors must register and what identity information is collected.
-- [ ] Whether contributions can be anonymous and how mistaken deposits are handled.
-- [ ] Whether a member can have multiple simultaneous savings goals.
-- [ ] Exact transfer rule: 20% of which amount, recipient gets what net amount, who receives the deduction, and can transfer be reversed?
-- [ ] Whether postponement is free and whether postponements are limited.
-- [ ] Rules for fraud, disputes, death, account closure and platform termination.
-- [ ] Reconciliation owner, settlement timing and treatment of failed/reversed payments.
-- [ ] Legal/compliance review of non-withdrawable savings and transfer deductions.
+- [ ] Confirm the bank/provider product, API documentation, sandbox access, virtual-account creation and transaction notification process. The existence of a bank partnership is already known; do not re-ask whether a bank partner exists.
+- [ ] Confirm the legal entity/provider holding savings funds and the custody/settlement model.
+- [ ] Confirm the 20% transfer deduction base, recipient's net credit, deduction beneficiary, recipient eligibility and reversibility.
+- [ ] Confirm the 10% postponement deduction base, deduction beneficiary, postponement limits and timing.
+- [ ] Define what happens when a trip is cancelled rather than postponed.
+- [ ] Define the permitted travel-only uses of remaining savings.
+- [ ] Confirm contributor identity, anonymous contributions, receipts and mistaken-payment handling.
+- [ ] Define failed deposits, reversals, disputes, fraud, death, account closure and platform shutdown.
+- [ ] Confirm whether members can have multiple concurrent savings goals.
+- [ ] Obtain legal/compliance review of non-withdrawable savings and deductions.
 
-### Administration
-- [ ] Coordinator permissions and state content responsibilities.
-- [ ] Auditor access: read-only, discrepancy flags, reconciliation notes, exports and escalation.
-- [ ] National administrator and national finance/audit roles.
-- [ ] Whether FCT follows the same state structure.
-- [ ] Who can suspend members, adjust entitlements, approve refunds and manage financial exceptions.
+### State administration
+- [ ] Define Coordinator permissions and state content responsibilities.
+- [ ] Define Auditor access to individual transactions vs aggregate reports.
+- [ ] Confirm whether Auditors can reconcile, annotate, export, escalate and close discrepancy cases.
+- [ ] Identify who approves financial adjustments, refunds and reversals.
+- [ ] Define national Auditor/finance oversight and FCT arrangements.
 
-### Tours and family travel
-- [ ] Confirm whether all organised tours are Platinum-only.
-- [ ] Booking, capacity, pricing, deadlines, cancellations and refunds.
-- [ ] Whether family participants need profiles or membership.
-- [ ] Whether family contributions are visible to the account owner and contributors.
+### Family travel and visas
+- [ ] Define traveller information collected from the account owner.
+- [ ] Define when visa processing requires individual traveller records/profiles.
+- [ ] Define consent, privacy, access and retention for family traveller data.
 
-### Integrations and operations
-- [ ] Payment gateway and provider.
-- [ ] Virtual account/bank partner.
-- [ ] Card issuer and discount network.
-- [ ] WhatsApp, email and SMS providers.
-- [ ] Source and ownership of destination, event, member and partner content.
-- [ ] Support process, operating hours and escalation contact.
+### Operations and integrations
+- [ ] Identify card, discount, WhatsApp and rewards providers.
+- [ ] Confirm destination/event/content ownership and moderation.
+- [ ] Define customer support and incident escalation.
+- [ ] Agree production hosting, backups, monitoring and data-protection responsibilities.
 
-## B. Confirmed statements captured from client
+## B. Confirmed client statements
 
 - [x] Coverage: 36 states and FCT.
 - [x] Each state has a Coordinator and Auditor.
-- [x] Everyone pays to join the platform, including the founder.
-- [x] Membership fee goes to the company's main account.
-- [x] State Auditor monitors the accounting system.
-- [x] Members have unique savings account numbers.
-- [x] Other people can contribute to a member's savings.
+- [x] Everyone pays to join, including the founder.
+- [x] Platform membership costs ₦6,000.
+- [x] Direct Platinum membership costs ₦13,000.
+- [x] Upgrade from Platform to Platinum costs an additional ₦10,000; the higher total is intentional to encourage direct Platinum registration.
+- [x] Every registered member receives a card.
+- [x] Zenith Bank is being explored for card provision/customisation; a card company is also being considered because of pricing.
+- [x] Jolly Money starts one month after registration and runs for 11 consecutive months.
+- [x] Jolly Money amount stated as minimum ₦100 and maximum ₦100,000 per month; a monthly draw determines the ultimate-prize winner. Exact award model remains open.
+- [x] Every member receives a unique savings account/virtual-account arrangement; bank technical integration details remain pending.
+- [x] Non-members may contribute to a member's savings.
+- [x] Both Platform and Platinum members can save and manage their own trips.
 - [x] Savings are not withdrawable under the current instruction.
-- [x] Members can postpone trips or transfer savings within the platform.
-- [x] A 20% loss/deduction is associated with savings transfer; mechanics unresolved.
-- [x] Platinum benefit list captured in [Membership and Benefits](membership-and-benefits.md).
+- [x] Transfer to another person causes the original owner to lose 20% of the money.
+- [x] Postponing a trip causes the owner to lose 10%; remaining money must be used for travel only.
+- [x] Family members do not need platform profiles by default; the account owner supplies the traveller list. Visa processing may require individual records.
+- [x] State Auditors manage/monitor accounts, flag discrepancies and generate reports.
+- [x] Membership fees go to the company's main account.
 
 ## C. Decision log
 
 | ID | Decision | Current status |
 |---|---|---|
-| DEC-001 | Membership pricing interpretation | Provisional: ₦6k Basic; ₦13k direct Platinum; ₦10k upgrade; ₦16k total after Basic. Awaiting confirmation. |
-| DEC-002 | Membership renewal cycle | Unconfirmed; earlier brief described annual fees. |
-| DEC-003 | Savings fund custody/provider | Unconfirmed; must resolve before live money handling. |
-| DEC-004 | Auditor permissions | Monitoring confirmed; exact tools and scope unconfirmed. |
-| DEC-005 | Transfer deduction mechanics | 20% stated; calculation and beneficiary unconfirmed. |
-| DEC-006 | Production hosting and providers | Proposed only; selection pending. |
+| DEC-001 | Membership pricing | Confirmed: ₦6k Platform; ₦13k direct Platinum; ₦10k additional upgrade; ₦16k total after upgrade |
+| DEC-002 | Renewal cycle | Open |
+| DEC-003 | Savings provider/custody | Bank partnership indicated; exact provider product, custody and technical integration details open |
+| DEC-004 | Card provider | Open: Zenith Bank under consideration; card company alternative |
+| DEC-005 | Jolly Money | Start, duration, amount range and monthly draw confirmed; exact draw/award model open |
+| DEC-006 | Transfer loss | 20% loss to original owner confirmed; calculation and accounting open |
+| DEC-007 | Postponement loss | 10% loss confirmed; calculation and accounting open; remainder travel-only |
+| DEC-008 | Family trip profiles | No profile by default; visa processing may require traveller records |
+| DEC-009 | Auditor responsibilities | Manage/monitor accounts, flag discrepancies and generate reports confirmed; exact permissions open |
 
 ## D. Change control
 
-Record each material change with date, source/person confirming, old rule, new rule, affected documents/modules and implementation impact.
+For each material change, record date, confirming source/person, previous rule, new rule, affected documents/modules and implementation impact.
