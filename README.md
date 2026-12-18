@@ -2,45 +2,40 @@
 
 A Nigeria-wide tourism, membership, savings, rewards and travel-management platform covering the 36 states and the Federal Capital Territory (FCT).
 
-> **Project status:** Discovery and prototype stage. The deployed frontend is a demonstration, not a production financial or membership system. Requirements below distinguish client-confirmed information from decisions still awaiting confirmation.
+> **Project status:** Discovery and prototype stage. The deployed frontend is a demonstration, not a production financial or membership system. Confirmed client instructions are separated from decisions still awaiting definition.
 
-## Vision
+## Start here
 
-Africa Explorers aims to help people discover tourism opportunities across Nigeria, join a national and state-based community, plan personal or family adventures, save towards trips, access member benefits and participate in organised tours.
+**[Africa Explorers — Project Overview and Action Plan](docs/AFRICA_EXPLORERS_PROJECT_OVERVIEW.md)** is the shareable plain-language briefing. It explains the product, membership, savings, cards, rewards, roles, risks and next steps.
 
-## Product areas
+## Product vision
 
-- Public tourism website and destination discovery.
-- Paid platform membership and Platinum upgrades.
-- Member profiles and digital membership identity.
-- State communities across 36 states and the FCT.
-- State Coordinator and Auditor operational roles.
-- Member savings goals, third-party contributions and permitted transfers.
-- Platinum benefits, discount-card programme and rewards.
-- Tour discovery, booking and trip administration.
-- National administration, financial monitoring and reporting.
+Africa Explorers aims to help people discover tourism opportunities across Nigeria, join national and state-based communities, plan personal or family adventures, save towards trips, access member benefits and participate in organised tours.
 
-## Membership pricing — current interpretation
+## Membership pricing
 
 | Option | Fee |
 |---|---:|
-| Basic / platform membership | ₦6,000 |
+| Platform membership | ₦6,000 |
 | Direct Platinum membership | ₦13,000 |
-| Upgrade from Basic to Platinum | Additional ₦10,000 |
-| Total when upgrading from Basic | ₦16,000 |
+| Upgrade from Platform to Platinum | Additional ₦10,000 |
+| Total after joining Platform then upgrading | ₦16,000 |
 
-The pricing interpretation above is based on the latest discussion and **must be confirmed by the client** before implementation. Renewal rules and whether prices are annual remain to be confirmed.
+The client confirmed that the higher upgrade total is intentional and encourages direct Platinum registration. Renewal and expiry rules remain open.
 
-## Confirmed client direction
+## Latest confirmed direction
 
-- Everyone, including the founder, pays to become a platform member.
-- Basic membership includes platform membership, a discount card and WhatsApp mobile updates.
-- Platinum includes additional benefits described in [Membership and Benefits](docs/membership-and-benefits.md).
-- Membership fees are paid to the company's main account.
-- State Auditors monitor the accounting system; they do not approve each membership payment under the latest clarification.
-- Members have unique savings account numbers. Other people may contribute to a member's savings.
-- Savings are not withdrawable under the current client instruction. Members may postpone trips or transfer savings within the platform; a 20% loss/deduction is associated with a transfer. Exact calculation and handling remain to be confirmed.
-- Each state and the FCT has a Coordinator and an Auditor.
+- Everyone pays the applicable fee to join, including the founder.
+- Every registered member receives a card. Zenith Bank is being explored, but a card company is also under consideration due to pricing.
+- Jolly Money starts one month after registration and runs for 11 consecutive months. The stated monthly amount ranges from ₦100 to ₦100,000; a monthly draw determines the ultimate-prize winner. Exact award/draw mechanics remain open.
+- Every member receives a unique savings account/virtual-account arrangement. The client has already indicated a bank partnership; API documentation and sandbox access are the outstanding technical items.
+- Non-members may contribute to a member's savings.
+- Both Platform and Platinum members can save and manage their own trips.
+- Savings are not withdrawable under the current client instruction.
+- Transfer to another person causes the original owner to lose 20%; postponing a trip causes the owner to lose 10%, and the remaining balance must be used for travel only. Calculation and accounting details remain open.
+- Family members do not need profiles by default. The account owner supplies the traveller list; visa processing may require individual traveller records.
+- Each state/FCT has a Coordinator and Auditor. State Auditors manage/monitor account records, flag discrepancies and generate reports.
+- Membership fees go directly to the company's main account.
 
 ## Proposed technical direction
 
@@ -48,12 +43,13 @@ The pricing interpretation above is based on the latest discussion and **must be
 - Backend: Python and Django REST Framework.
 - Database: PostgreSQL.
 - Media: Cloudinary (proposed).
-- Payment, bank-account, card, discount-network and messaging providers: to be selected and validated.
+- Hosting and payment, bank-account, card, discount-network and messaging providers: to be selected and validated.
 
 This is a proposed direction, not a final architecture decision.
 
 ## Documentation
 
+- [Shareable project overview and action plan](docs/AFRICA_EXPLORERS_PROJECT_OVERVIEW.md)
 - [Project brief](docs/project-brief.md)
 - [Product requirements document](docs/product-requirements.md)
 - [Business requirements and scope](docs/business-requirements.md)
@@ -67,12 +63,12 @@ This is a proposed direction, not a final architecture decision.
 
 ## Important limitations
 
-No live payment processing, bank integration, stored-value account, debit-card issuance, discount network, WhatsApp automation or financial ledger should be considered implemented merely because it appears in the product concept or frontend prototype. These require confirmed business rules, provider agreements, security design and testing.
+No live payment processing, bank integration, savings ledger, virtual account, card issuance, discount network, Jolly Money payout or WhatsApp automation should be considered implemented merely because it appears in the product concept or frontend prototype. These require confirmed business rules, provider agreements, security design, compliance review and testing.
 
 ## Working principles
 
 1. Treat client-confirmed requirements separately from assumptions and proposals.
-2. Do not invent financial rules or silently resolve contradictory pricing.
+2. Do not invent financial rules or silently resolve open questions.
 3. Keep financial movements auditable through an immutable transaction history.
 4. Apply least-privilege access to member and financial information.
 5. Agree scope, deliverables, acceptance criteria, commercial terms and change control before full implementation.
