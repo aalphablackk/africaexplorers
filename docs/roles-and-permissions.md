@@ -1,6 +1,6 @@
 # Roles and Permissions
 
-**Status:** Draft permission model for client validation.
+**Status:** Updated with confirmed State Auditor responsibilities. The permission matrix remains a draft until approved by the client.
 
 ## 1. Known operating structure
 
@@ -8,46 +8,59 @@ Each of Nigeria's 36 states and the FCT is expected to have:
 - A State Coordinator.
 - A State Auditor.
 
-The client clarified that the Auditor monitors the accounting system. The Auditor is not currently described as an approver of each membership payment.
+The client has clarified that State Auditors manage/monitor the accounts, flag discrepancies and generate reports. They are not described as approvers of each individual membership payment.
 
-## 2. Proposed roles
+## 2. Roles and current understanding
 
-| Role | Proposed responsibility | Status |
+| Role | Responsibility | Status |
 |---|---|---|
-| Public visitor | Browse public content and destinations | Expected |
-| Member | Manage own profile, membership and permitted savings/trips | Expected; exact rights pending |
-| Savings contributor | Contribute to a member's savings account | Client says anyone may contribute; account/identity rules pending |
-| State Coordinator | Manage assigned state community and local activities | Proposed from role title; confirm permissions |
-| State Auditor | Monitor state accounting information and flag/review discrepancies | Monitoring confirmed; details pending |
-| National administrator | Manage national platform configuration and state assignments | Implied; confirm |
-| Finance administrator | Reconcile company payments and financial records | Proposed; confirm |
-| Tour manager | Manage tours, capacity, bookings and operational updates | Proposed; confirm |
+| Public visitor | Browse public tourism content and destinations | Expected |
+| Platform member | Manage own membership, savings and personal trips | Confirmed direction |
+| Platinum member | Platform member plus Platinum benefits | Confirmed direction |
+| Non-member contributor | Contribute to a member's savings account | Confirmed direction; identity rules open |
+| State Coordinator | Manage assigned state community and local activities | Role confirmed; exact permissions open |
+| State Auditor | Manage/monitor account records, flag discrepancies and generate reports | Responsibilities confirmed; exact actions/access open |
+| National administrator | Oversee national platform and state assignments | Proposed; confirm |
+| Finance/operations administrator | Manage company-level finance operations and reconciliations | Proposed; confirm |
+| Tour manager | Manage tour capacity, bookings and trip operations | Proposed; confirm |
 | Support/content editor | Handle support cases and tourism content | Proposed; confirm |
 
-## 3. Permission principles
+## 3. State Auditor capabilities to design
+
+The system should support the confirmed Auditor work through an auditable interface. Candidate capabilities include:
+- View permitted state-level financial/account records.
+- Search and filter transactions.
+- Flag a discrepancy with a reason and supporting note.
+- Generate and export approved reports.
+- Track the status and resolution of audit flags.
+- View transaction history without silently rewriting financial records.
+
+These are proposed system capabilities to support the client's stated responsibilities. The client must confirm whether Auditors can reconcile records, annotate/close cases, export personal-level data, or escalate issues to a national finance role.
+
+## 4. Permission principles
 
 - Scope state-level users to their assigned state/FCT unless explicitly authorised otherwise.
-- Members may access only their own private profile and account information, except permitted public member directory fields.
-- Contributors should not gain access to the recipient's private account history merely by contributing.
-- Auditors should have appropriate read access and discrepancy-reporting tools without silently editing financial entries.
-- Financial corrections should be made through traceable adjustment/reversal transactions.
-- National administrators should use individual accounts and strong authentication; avoid shared admin credentials.
-- Record sensitive actions in an audit log.
+- Members may access only their own private profile, savings and trip information.
+- Contributors do not automatically gain access to the recipient's private account history merely by contributing.
+- Auditors need suitable monitoring and discrepancy-reporting access; financial corrections should be recorded as traceable adjustment/reversal transactions.
+- State Coordinators should not automatically receive access to private savings balances.
+- National administrators should use individual accounts and strong authentication.
+- Record sensitive actions in an audit log and apply least privilege.
 
-## 4. Decisions required
+## 5. Decisions required
 
-- Can a Coordinator approve membership applications or only manage community records?
-- Can Coordinators see member savings balances or only community membership information?
-- Can Coordinators create/edit destination, event and tourism content?
-- Can Auditors see all state financial activity or only aggregated reports?
-- Can Auditors export reports, flag transactions, annotate findings or close audit cases?
+- What exactly can the State Coordinator create, edit, approve or manage?
+- Can Coordinators see any financial information?
+- Can Auditors view individual transactions or only aggregate reports?
+- Can Auditors reconcile, annotate, export, escalate and close discrepancy cases?
+- Who approves financial adjustments, refunds and reversals?
 - Who reconciles membership fees paid to the company's main account?
-- Who handles savings-provider reconciliation?
+- Who handles bank/provider savings reconciliation?
 - Is there a national Auditor or finance lead?
-- Who can suspend members, reverse transactions, approve refunds or change membership tiers?
-- Does FCT have its own Coordinator and Auditor?
-- Are roles assigned to one person per state, or can multiple staff hold each role?
+- Who can suspend members or change membership tiers?
+- Does FCT have the same Coordinator/Auditor structure?
+- Can a state have more than one Coordinator or Auditor?
 
-## 5. Access-control implementation
+## 6. Access-control implementation
 
-Use server-side permission checks for every protected API operation. Hiding a button in the frontend is not authorisation. Test allowed and denied actions for every role and state boundary.
+Enforce permissions on the server for every protected operation. Hiding a frontend button is not authorisation. Test both allowed and denied actions for every role and state boundary.
